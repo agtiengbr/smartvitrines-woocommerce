@@ -80,11 +80,13 @@ final class SV_Settings
         if (!current_user_can('manage_woocommerce')) {
             return;
         }
-        $feed_hint = home_url('/?aggoogleshopping_feed=1');
+        $feed_hint = class_exists('AGS_Plugin')
+            ? AGS_Plugin::feed_url()
+            : home_url('/?aggoogleshopping_feed=1');
         ?>
         <div class="wrap">
             <h1><?php echo esc_html__('SmartVitrines', 'smartvitrines'); ?></h1>
-            <p><?php echo esc_html__('Integração AGTI Analytics. Catálogo: use o plugin aggoogleshopping para o feed XML.', 'smartvitrines'); ?></p>
+            <p><?php echo esc_html__('AGTI Analytics integration. Catalog: use the aggoogleshopping plugin for the XML feed.', 'smartvitrines'); ?></p>
             <form method="post" action="options.php">
                 <?php settings_fields('smartvitrines'); ?>
                 <table class="form-table" role="presentation">
@@ -100,37 +102,42 @@ final class SV_Settings
                         <th scope="row"><label for="<?php echo esc_attr(self::OPT_API_URL); ?>"><?php esc_html_e('API URL', 'smartvitrines'); ?></label></th>
                         <td>
                             <input name="<?php echo esc_attr(self::OPT_API_URL); ?>" id="<?php echo esc_attr(self::OPT_API_URL); ?>" type="url" class="regular-text" value="<?php echo esc_attr((string) get_option(self::OPT_API_URL, '')); ?>" placeholder="https://api.analytics.agti.eng.br" />
-                            <p class="description"><?php esc_html_e('Deixe vazio em produção. Em Docker WSL use uma URL alcançável pelo PHP da loja (ex.: http://host.docker.internal:18080).', 'smartvitrines'); ?></p>
+                            <p class="description"><?php esc_html_e('Leave empty in production. In Docker/WSL use a URL reachable by the store PHP (e.g. http://host.docker.internal:18080).', 'smartvitrines'); ?></p>
                         </td>
                     </tr>
                     <tr>
-                        <th scope="row"><label for="<?php echo esc_attr(self::OPT_SKU_FIELD); ?>"><?php esc_html_e('Identificador do produto', 'smartvitrines'); ?></label></th>
+                        <th scope="row"><label for="<?php echo esc_attr(self::OPT_SKU_FIELD); ?>"><?php esc_html_e('Product identifier', 'smartvitrines'); ?></label></th>
                         <td>
                             <select name="<?php echo esc_attr(self::OPT_SKU_FIELD); ?>" id="<?php echo esc_attr(self::OPT_SKU_FIELD); ?>">
                                 <?php
                                 $current = SV_Plugin::get_sku_field();
-                                foreach (['sku' => 'SKU', 'id' => 'ID do produto', 'global_unique_id' => 'GTIN (global unique ID)'] as $val => $label) {
+                                $options = [
+                                    'sku' => __('SKU', 'smartvitrines'),
+                                    'id' => __('Product ID', 'smartvitrines'),
+                                    'global_unique_id' => __('GTIN (global unique ID)', 'smartvitrines'),
+                                ];
+                                foreach ($options as $val => $label) {
                                     printf('<option value="%s"%s>%s</option>', esc_attr($val), selected($current, $val, false), esc_html($label));
                                 }
                                 ?>
                             </select>
-                            <p class="description"><?php esc_html_e('Deve coincidir com g:id do feed (plugin aggoogleshopping) e com o sku_field do tenant.', 'smartvitrines'); ?></p>
+                            <p class="description"><?php esc_html_e('Must match the feed g:id (aggoogleshopping plugin) and the tenant sku_field.', 'smartvitrines'); ?></p>
                         </td>
                     </tr>
                     <tr>
-                        <th scope="row"><label for="<?php echo esc_attr(self::OPT_PDP_LIMIT); ?>"><?php esc_html_e('Limite na página do produto', 'smartvitrines'); ?></label></th>
+                        <th scope="row"><label for="<?php echo esc_attr(self::OPT_PDP_LIMIT); ?>"><?php esc_html_e('Product page limit', 'smartvitrines'); ?></label></th>
                         <td><input name="<?php echo esc_attr(self::OPT_PDP_LIMIT); ?>" id="<?php echo esc_attr(self::OPT_PDP_LIMIT); ?>" type="number" min="1" max="100" value="<?php echo esc_attr((string) (int) get_option(self::OPT_PDP_LIMIT, 4)); ?>" /></td>
                     </tr>
                     <tr>
-                        <th scope="row"><label for="<?php echo esc_attr(self::OPT_CART_LIMIT); ?>"><?php esc_html_e('Limite no carrinho', 'smartvitrines'); ?></label></th>
+                        <th scope="row"><label for="<?php echo esc_attr(self::OPT_CART_LIMIT); ?>"><?php esc_html_e('Cart limit', 'smartvitrines'); ?></label></th>
                         <td><input name="<?php echo esc_attr(self::OPT_CART_LIMIT); ?>" id="<?php echo esc_attr(self::OPT_CART_LIMIT); ?>" type="number" min="1" max="100" value="<?php echo esc_attr((string) (int) get_option(self::OPT_CART_LIMIT, 4)); ?>" /></td>
                     </tr>
                 </table>
-                <?php submit_button(__('Salvar alterações', 'smartvitrines')); ?>
+                <?php submit_button(__('Save changes', 'smartvitrines')); ?>
             </form>
             <hr />
-            <h2><?php esc_html_e('Feed XML (módulo aparte)', 'smartvitrines'); ?></h2>
-            <p><?php esc_html_e('Instale o plugin aggoogleshopping e cole a URL do feed no Dashboard AGTI Analytics.', 'smartvitrines'); ?></p>
+            <h2><?php esc_html_e('XML feed (separate plugin)', 'smartvitrines'); ?></h2>
+            <p><?php esc_html_e('Install the aggoogleshopping plugin and paste the feed URL in the AGTI Analytics Dashboard.', 'smartvitrines'); ?></p>
             <p><code><?php echo esc_html($feed_hint); ?></code></p>
         </div>
         <?php

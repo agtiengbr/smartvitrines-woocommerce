@@ -17,6 +17,12 @@ final class SV_Recommendations
         return self::$instance;
     }
 
+    /** Evita render duplicado entre hook clássico e template em blocos. */
+    private bool $pdp_rendered = false;
+
+    /** Evita render duplicado no carrinho (hook + Cart Block). */
+    private bool $cart_rendered = false;
+
     public function init(): void
     {
         add_action('woocommerce_after_single_product_summary', [$this, 'render_pdp'], 25);
@@ -24,11 +30,13 @@ final class SV_Recommendations
         add_shortcode('smartvitrines_recommendations', [$this, 'shortcode_pdp']);
         add_shortcode('smartvitrines_cart', [$this, 'shortcode_cart']);
         add_filter('render_block', [$this, 'inject_after_cart_block'], 10, 2);
+        // Temas block (TT4/TT5): o template blockified não dispara woocommerce_after_single_product_summary.
+        add_filter('render_block', [$this, 'inject_after_product_block'], 10, 2);
     }
 
     public function render_pdp(): void
     {
-        if (!is_product()) {
+        if ($this->pdp_rendered || !is_product()) {
             return;
         }
         global $product;
@@ -37,8 +45,9 @@ final class SV_Recommendations
         }
         $sku = SV_Sku_Resolver::from_product($product, SV_Plugin::get_sku_field());
         $limit = (int) get_option(SV_Settings::OPT_PDP_LIMIT, 4);
+        $this->pdp_rendered = true;
         $this->output_shelf(
-            __('Você também pode se interessar por:', 'smartvitrines'),
+            __('You may also be interested in:', 'smartvitrines'),
             $sku,
             $limit,
             []
@@ -47,6 +56,10 @@ final class SV_Recommendations
 
     public function render_cart(): void
     {
+        if ($this->cart_rendered) {
+            return;
+        }
+        $this->cart_rendered = true;
         $this->output_cart_shelf();
     }
 
@@ -79,9 +92,44 @@ final class SV_Recommendations
         if (!is_array($block) || ($block['blockName'] ?? '') !== 'woocommerce/cart') {
             return $content;
         }
+        if ($this->cart_rendered) {
+            return $content;
+        }
         // Temas com Cart Block não disparam woocommerce_after_cart_table.
         ob_start();
-        $this->output_cart_shelf();
+        $this->render_cart();
+        return $content . (string) ob_get_clean();
+    }
+
+    /**
+     * Injeta a vitrine PDP após blocos do template blockified (ou após o legacy-template wrapper).
+     *
+     * @param string               $content
+     * @param array<string, mixed> $block
+     */
+    public function inject_after_product_block($content, $block): string
+    {
+        if ($this->pdp_rendered || !is_product() || !is_array($block)) {
+            return $content;
+        }
+        $name = (string) ($block['blockName'] ?? '');
+        // Preferir o fim do resumo (product-details / related); fallback: legacy-template single-product.
+        $anchors = [
+            'woocommerce/product-details',
+            'woocommerce/related-products',
+            'woocommerce/legacy-template',
+        ];
+        if (!in_array($name, $anchors, true)) {
+            return $content;
+        }
+        if ($name === 'woocommerce/legacy-template') {
+            $template = (string) (($block['attrs']['template'] ?? ''));
+            if ($template !== '' && $template !== 'single-product') {
+                return $content;
+            }
+        }
+        ob_start();
+        $this->render_pdp();
         return $content . (string) ob_get_clean();
     }
 
@@ -110,7 +158,7 @@ final class SV_Recommendations
         }
         $limit = (int) get_option(SV_Settings::OPT_CART_LIMIT, 4);
         $this->output_shelf(
-            __('Complete sua compra com:', 'smartvitrines'),
+            __('Complete your purchase with:', 'smartvitrines'),
             implode(',', array_unique($skus)),
             $limit,
             array_keys($exclude)

@@ -1,0 +1,58 @@
+# Copyright (C) 2026 AGTI
+# This file is distributed under the same license as the SmartVitrines package.
+msgid ""
+msgstr ""
+"Project-Id-Version: SmartVitrines 1.0.0\n"
+"Report-Msgid-Bugs-To: https://analytics.agti.eng.br\n"
+"Language-Team: Portuguese (Brazil)\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: smartvitrines\n"
+
+msgid "SmartVitrines requires WooCommerce to be active."
+msgstr "SmartVitrines requer WooCommerce ativo."
+
+msgid "AGTI Analytics integration. Catalog: use the aggoogleshopping plugin for the XML feed."
+msgstr "Integração AGTI Analytics. Catálogo: use o plugin aggoogleshopping para o feed XML."
+
+msgid "Leave empty in production. In Docker/WSL use a URL reachable by the store PHP (e.g. http://host.docker.internal:18080)."
+msgstr "Deixe vazio em produção. Em Docker/WSL use uma URL alcançável pelo PHP da loja (ex.: http://host.docker.internal:18080)."
+
+msgid "Product identifier"
+msgstr "Identificador do produto"
+
+msgid "SKU"
+msgstr "SKU"
+
+msgid "Product ID"
+msgstr "ID do produto"
+
+msgid "GTIN (global unique ID)"
+msgstr "GTIN (global unique ID)"
+
+msgid "Must match the feed g:id (aggoogleshopping plugin) and the tenant sku_field."
+msgstr "Deve coincidir com g:id do feed (plugin aggoogleshopping) e com o sku_field do tenant."
+
+msgid "Product page limit"
+msgstr "Limite na página do produto"
+
+msgid "Cart limit"
+msgstr "Limite no carrinho"
+
+msgid "Save changes"
+msgstr "Salvar alterações"
+
+msgid "XML feed (separate plugin)"
+msgstr "Feed XML (módulo aparte)"
+
+msgid "Install the aggoogleshopping plugin and paste the feed URL in the AGTI Analytics Dashboard."
+msgstr "Instale o plugin aggoogleshopping e cole a URL do feed no Dashboard AGTI Analytics."
+
+msgid "You may also be interested in:"
+msgstr "Você também pode se interessar por:"
+
+msgid "Complete your purchase with:"
+msgstr "Complete sua compra com:"

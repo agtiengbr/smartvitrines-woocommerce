@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       SmartVitrines
  * Plugin URI:        https://analytics.agti.eng.br
- * Description:       Recomendações comportamentais AGTI Analytics — SDK, conversão, vitrines e endpoint de pedido.
+ * Description:       AGTI Analytics behavioral recommendations — SDK, conversion, shelves, and order endpoint.
  * Version:           1.0.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
@@ -46,9 +46,15 @@ add_action('before_woocommerce_init', static function (): void {
  * Bootstrap do plugin quando WooCommerce está ativo.
  */
 add_action('plugins_loaded', static function (): void {
+    load_plugin_textdomain(
+        'smartvitrines',
+        false,
+        dirname(plugin_basename(SMARTVITRINES_FILE)) . '/languages'
+    );
+
     if (!class_exists('WooCommerce')) {
         add_action('admin_notices', static function (): void {
-            echo '<div class="notice notice-error"><p>' . esc_html__('SmartVitrines requer WooCommerce ativo.', 'smartvitrines') . '</p></div>';
+            echo '<div class="notice notice-error"><p>' . esc_html__('SmartVitrines requires WooCommerce to be active.', 'smartvitrines') . '</p></div>';
         });
         return;
     }
