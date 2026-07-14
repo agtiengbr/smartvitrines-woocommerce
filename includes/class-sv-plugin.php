@@ -39,13 +39,15 @@ final class SV_Plugin
     }
 
     /**
-     * URL do SDK a partir da base da API.
+     * URL do SDK no browser — se API URL usa host.docker.internal (PHP→host),
+     * o front no host usa 127.0.0.1 na mesma porta.
      */
     public static function get_sdk_script_url(): string
     {
         $override = rtrim((string) get_option(SV_Settings::OPT_API_URL, ''), '/');
         if ($override !== '') {
-            return $override . '/v1/sdk.min.js';
+            $browserBase = preg_replace('#^https?://host\.docker\.internal(:\d+)?#i', 'http://127.0.0.1$1', $override) ?: $override;
+            return rtrim($browserBase, '/') . '/v1/sdk.min.js';
         }
         return 'https://analytics.agti.eng.br/v1/sdk.min.js';
     }

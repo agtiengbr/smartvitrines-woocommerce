@@ -12,7 +12,7 @@ defined('ABSPATH') || exit;
         $sku = SV_Sku_Resolver::from_product($product, SV_Plugin::get_sku_field());
         ?>
       <li class="product" data-sv-sku="<?php echo esc_attr($sku); ?>">
-        <a href="<?php echo esc_url($link); ?>" class="woocommerce-LoopProduct-link" onclick="if(window.SmartVitrines&&SmartVitrines.trackClick){SmartVitrines.trackClick(<?php echo wp_json_encode($sku); ?>);}">
+        <a href="<?php echo esc_url($link); ?>" class="woocommerce-LoopProduct-link smartvitrines-rec-link" data-sv-sku="<?php echo esc_attr($sku); ?>">
           <?php echo $product->get_image('woocommerce_thumbnail'); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
           <h3 class="woocommerce-loop-product__title"><?php echo esc_html($name); ?></h3>
           <span class="price"><?php echo $product->get_price_html(); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?></span>
@@ -21,3 +21,13 @@ defined('ABSPATH') || exit;
     <?php endforeach; ?>
   </ul>
 </section>
+<script>
+document.querySelectorAll('.smartvitrines-rec-link').forEach(function (el) {
+  el.addEventListener('click', function () {
+    var sku = el.getAttribute('data-sv-sku');
+    if (window.SmartVitrines && SmartVitrines.trackClick && sku) {
+      SmartVitrines.trackClick(sku);
+    }
+  });
+});
+</script>
