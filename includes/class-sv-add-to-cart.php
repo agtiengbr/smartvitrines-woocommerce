@@ -45,7 +45,12 @@ final class SV_Add_To_Cart
             return;
         }
         $visitor = isset($_COOKIE['sv_visitor_uid']) ? sanitize_text_field(wp_unslash((string) $_COOKIE['sv_visitor_uid'])) : null;
+        // pageview_id da página atual (cookie escrito pelo SDK no init); sem ele, um novo por request.
+        $pageview_id = isset($_COOKIE['sv_pageview_id']) ? sanitize_text_field(wp_unslash((string) $_COOKIE['sv_pageview_id'])) : '';
+        if ($pageview_id === '') {
+            $pageview_id = SV_Plugin::generate_uuid_v4();
+        }
         $client = new SV_Api_Client(SV_Plugin::get_api_base_url());
-        $client->post_add_to_cart($public_key, $session_id, $sku, $visitor);
+        $client->post_add_to_cart($public_key, $session_id, $pageview_id, $sku, $visitor);
     }
 }

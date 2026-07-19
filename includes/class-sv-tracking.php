@@ -2,7 +2,7 @@
 defined('ABSPATH') || exit;
 
 /**
- * Injeta SDK, fallback de view na PDP e conversão na thank-you.
+ * Injeta SDK local, fallback de view na PDP e conversão na thank-you.
  */
 final class SV_Tracking
 {
@@ -30,11 +30,30 @@ final class SV_Tracking
         if ($public_key === '') {
             return;
         }
-        $script_url = SV_Plugin::get_sdk_script_url();
-        wp_enqueue_script('smartvitrines-sdk', $script_url, [], SMARTVITRINES_VERSION, true);
+
+        // Bundle locally (WordPress.org guideline: no third-party JS CDN for non-service assets).
+        wp_enqueue_script(
+            'smartvitrines-sdk',
+            SMARTVITRINES_URL . 'assets/js/smartvitrines-sdk.js',
+            [],
+            SMARTVITRINES_VERSION,
+            true
+        );
+
         wp_add_inline_script(
             'smartvitrines-sdk',
-            'window.SmartVitrines&&SmartVitrines.init(' . wp_json_encode($public_key) . ');',
+            'window.SmartVitrines&&window.SmartVitrines.init(' . wp_json_encode([
+                'publicKey' => $public_key,
+                'apiBaseUrl' => SV_Plugin::get_api_base_url(),
+                'pageviewId' => SV_Plugin::get_request_pageview_id(),
+                'autoTrackPageView' => true,
+            ]) . ');',
+            'after'
+        );
+
+        wp_add_inline_script(
+            'smartvitrines-sdk',
+            "document.addEventListener('click',function(e){var a=e.target.closest('.smartvitrines-recommendations .product a'),p=a&&a.closest('.product'),s=p&&p.querySelector('[data-sv-sku]');if(s&&window.SmartVitrines){window.SmartVitrines.trackClick(s.getAttribute('data-sv-sku'));}});",
             'after'
         );
     }
@@ -53,7 +72,11 @@ final class SV_Tracking
             return;
         }
         // Fallback quando o tema não emite JSON-LD Product utilizável pelo SDK.
-        echo '<script>document.addEventListener("DOMContentLoaded",function(){if(window.SmartVitrines&&SmartVitrines.trackView){SmartVitrines.trackView(' . wp_json_encode($sku) . ');}});</script>';
+        wp_add_inline_script(
+            'smartvitrines-sdk',
+            'window.SmartVitrines&&window.SmartVitrines.trackView(' . wp_json_encode($sku) . ');',
+            'after'
+        );
     }
 
     /**
@@ -65,6 +88,10 @@ final class SV_Tracking
         if ($order_id <= 0 || SV_Plugin::get_public_key() === '') {
             return;
         }
-        echo '<script>document.addEventListener("DOMContentLoaded",function(){if(window.SmartVitrines&&SmartVitrines.trackConversion){SmartVitrines.trackConversion(' . wp_json_encode((string) $order_id) . ');}});</script>';
+        wp_add_inline_script(
+            'smartvitrines-sdk',
+            'window.SmartVitrines&&window.SmartVitrines.trackConversion(' . wp_json_encode((string) $order_id) . ');',
+            'after'
+        );
     }
 }
