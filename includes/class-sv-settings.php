@@ -28,6 +28,7 @@ final class SV_Settings
     {
         add_action('admin_menu', [$this, 'add_menu']);
         add_action('admin_init', [$this, 'register_settings']);
+        add_action('admin_init', [$this, 'add_privacy_policy_content']);
     }
 
     public function add_menu(): void
@@ -86,7 +87,16 @@ final class SV_Settings
         ?>
         <div class="wrap">
             <h1><?php echo esc_html__('SmartVitrines', 'smartvitrines'); ?></h1>
-            <p><?php echo esc_html__('AGTI Analytics integration. Catalog: use the aggoogleshopping plugin for the XML feed.', 'smartvitrines'); ?></p>
+            <p>
+                <?php echo esc_html__('Connect your store to AGTI Analytics for behavioral recommendations.', 'smartvitrines'); ?>
+                <a href="https://analytics.agti.eng.br/" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Create a free account', 'smartvitrines'); ?></a>
+                <?php echo esc_html__('and paste your keys below. For catalog sync, use the aggoogleshopping companion plugin.', 'smartvitrines'); ?>
+            </p>
+            <p>
+                <a href="https://analytics.agti.eng.br/termos-de-uso/" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Terms of Use', 'smartvitrines'); ?></a>
+                |
+                <a href="https://analytics.agti.eng.br/politica-de-privacidade/" target="_blank" rel="noopener noreferrer"><?php esc_html_e('Privacy Policy', 'smartvitrines'); ?></a>
+            </p>
             <form method="post" action="options.php">
                 <?php settings_fields('smartvitrines'); ?>
                 <table class="form-table" role="presentation">
@@ -99,10 +109,10 @@ final class SV_Settings
                         <td><input name="<?php echo esc_attr(self::OPT_SECRET_KEY); ?>" id="<?php echo esc_attr(self::OPT_SECRET_KEY); ?>" type="password" class="regular-text" value="<?php echo esc_attr((string) get_option(self::OPT_SECRET_KEY, '')); ?>" autocomplete="off" /></td>
                     </tr>
                     <tr>
-                        <th scope="row"><label for="<?php echo esc_attr(self::OPT_API_URL); ?>"><?php esc_html_e('API URL', 'smartvitrines'); ?></label></th>
+                        <th scope="row"><label for="<?php echo esc_attr(self::OPT_API_URL); ?>"><?php esc_html_e('API URL (advanced)', 'smartvitrines'); ?></label></th>
                         <td>
                             <input name="<?php echo esc_attr(self::OPT_API_URL); ?>" id="<?php echo esc_attr(self::OPT_API_URL); ?>" type="url" class="regular-text" value="<?php echo esc_attr((string) get_option(self::OPT_API_URL, '')); ?>" placeholder="https://api.analytics.agti.eng.br" />
-                            <p class="description"><?php esc_html_e('Leave empty in production. In Docker/WSL use a URL reachable by the store PHP (e.g. http://host.docker.internal:18080).', 'smartvitrines'); ?></p>
+                            <p class="description"><?php esc_html_e('Leave empty to use the official SmartVitrines API. Override only for advanced or local development setups.', 'smartvitrines'); ?></p>
                         </td>
                     </tr>
                     <tr>
@@ -121,7 +131,7 @@ final class SV_Settings
                                 }
                                 ?>
                             </select>
-                            <p class="description"><?php esc_html_e('Must match the feed g:id (aggoogleshopping plugin) and the tenant sku_field.', 'smartvitrines'); ?></p>
+                            <p class="description"><?php esc_html_e('Must match the g:id property on your Google Shopping XML feed.', 'smartvitrines'); ?></p>
                         </td>
                     </tr>
                     <tr>
@@ -141,5 +151,14 @@ final class SV_Settings
             <p><code><?php echo esc_html($feed_hint); ?></code></p>
         </div>
         <?php
+    }
+    public function add_privacy_policy_content(): void
+    {
+        $text = '<p>' . esc_html__('SmartVitrines (AGTI Analytics) provides behavioral product recommendations. Processing is designed to minimize personal data under LGPD (Brazil) and GDPR principles. You remain responsible for your store privacy policy and any required cookie consent tools.', 'smartvitrines') . '</p>';
+        $text .= '<p>' . esc_html__('Cookies and local storage (first-party): sv_visitor_uid, sv_session_id, and sv_session_at — anonymous UUIDs for visitor/session identity.', 'smartvitrines') . '</p>';
+        $text .= '<p>' . esc_html__('Data sent to SmartVitrines (https://api.analytics.agti.eng.br): public API key, product identifiers, anonymous visitor/session IDs, event type, and order reference. SmartVitrines does not receive customer names, emails, payment information, or IP addresses from this plugin.', 'smartvitrines') . '</p>';
+        $text .= '<p>' . esc_html__('The SmartVitrines service may request order line items from your store via an authenticated REST endpoint (Bearer secret key). That payload excludes customer billing and shipping personal data.', 'smartvitrines') . '</p>';
+        $text .= '<p><a href="https://analytics.agti.eng.br/termos-de-uso/">' . esc_html__('Terms of Use', 'smartvitrines') . '</a> | <a href="https://analytics.agti.eng.br/politica-de-privacidade/">' . esc_html__('Privacy Policy', 'smartvitrines') . '</a></p>';
+        wp_add_privacy_policy_content(__('SmartVitrines', 'smartvitrines'), wp_kses_post($text));
     }
 }

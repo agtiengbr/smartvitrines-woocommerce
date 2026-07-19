@@ -175,8 +175,9 @@ final class SV_Recommendations
             return;
         }
         $session_id = isset($_COOKIE['sv_session_id']) ? sanitize_text_field(wp_unslash((string) $_COOKIE['sv_session_id'])) : null;
+        $pageview_id = SV_Plugin::get_request_pageview_id();
         $client = new SV_Api_Client(SV_Plugin::get_api_base_url());
-        $rec_skus = $client->get_recommendations($public_key, $sku_csv, $limit, $session_id);
+        $rec_skus = $client->get_recommendations($public_key, $sku_csv, $limit, $session_id, $pageview_id);
         if ($rec_skus === []) {
             return;
         }

@@ -33,8 +33,8 @@ msgstr "ID do produto"
 msgid "GTIN (global unique ID)"
 msgstr "GTIN (global unique ID)"
 
-msgid "Must match the feed g:id (aggoogleshopping plugin) and the tenant sku_field."
-msgstr "Deve coincidir com g:id do feed (plugin aggoogleshopping) e com o sku_field do tenant."
+msgid "Must match the g:id property on your Google Shopping XML feed."
+msgstr "Deve coincidir com a propriedade g:id do seu feed XML do Google Shopping."
 
 msgid "Product page limit"
 msgstr "Limite na página do produto"

@@ -4,9 +4,9 @@ Plugin de integração AGTI Analytics / SmartVitrines.
 
 ## Requisitos
 
-- WordPress 6.0+
-- WooCommerce 8.0+
-- PHP 7.4+
+- WordPress 6.7+
+- WooCommerce 9.6.2+ (testado até 10.9)
+- PHP 8.2+
 - Companion: [aggoogleshopping-woocommerce](https://github.com/agtiengbr/aggoogleshopping-woocommerce) (feed XML)
 
 ## Instalação
@@ -32,3 +32,7 @@ Ver [woocommerce-smartvitrines](../woocommerce-smartvitrines) — API URL tipica
 
 - `[smartvitrines_recommendations]` — vitrine (contexto PDP)
 - `[smartvitrines_cart]` — vitrine do carrinho (temas com Cart Block)
+
+## WordPress.org (maintainers)
+
+Publication checklist, SVN assets, and ZIP rebuild: see `WORDPRESS-ORG.md` in the repository (not shipped in the installable plugin ZIP).

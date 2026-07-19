@@ -17,7 +17,7 @@ final class SV_Api_Client
     /**
      * @return list<string>
      */
-    public function get_recommendations(string $public_key, string $sku, int $limit, ?string $session_id = null): array
+    public function get_recommendations(string $public_key, string $sku, int $limit, ?string $session_id = null, ?string $pageview_id = null): array
     {
         if ($public_key === '' || $limit < 1) {
             return [];
@@ -31,6 +31,10 @@ final class SV_Api_Client
         }
         if ($session_id !== null && $session_id !== '') {
             $query['session_id'] = $session_id;
+        }
+        // pageview_id habilita a gravação do serve por pageview (Conversão Gerada).
+        if ($pageview_id !== null && $pageview_id !== '') {
+            $query['pageview_id'] = $pageview_id;
         }
         $url = $this->api_base_url . '/v1/recommendations?' . http_build_query($query);
         $response = wp_remote_get($url, [
@@ -54,11 +58,12 @@ final class SV_Api_Client
         return $skus;
     }
 
-    public function post_add_to_cart(string $public_key, string $session_id, string $sku, ?string $visitor_uid = null): bool
+    public function post_add_to_cart(string $public_key, string $session_id, string $pageview_id, string $sku, ?string $visitor_uid = null): bool
     {
         $payload = [
             'public_key' => $public_key,
             'session_id' => $session_id,
+            'pageview_id' => $pageview_id,
             'sku' => $sku,
         ];
         if ($visitor_uid !== null && $visitor_uid !== '') {

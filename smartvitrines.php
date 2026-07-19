@@ -3,22 +3,27 @@
  * Plugin Name:       SmartVitrines
  * Plugin URI:        https://analytics.agti.eng.br
  * Description:       AGTI Analytics behavioral recommendations — SDK, conversion, shelves, and order endpoint.
- * Version:           1.0.0
- * Requires at least: 6.0
- * Requires PHP:      7.4
+ * Version:           2.0.0
+ * Requires at least: 6.7
+ * Requires PHP:      8.2
+ * Requires Plugins:  woocommerce
  * Author:            AGTI
  * Author URI:        https://agti.eng.br
  * Text Domain:       smartvitrines
  * Domain Path:       /languages
- * WC requires at least: 8.0
- * WC tested up to:   9.9
+ * WC requires at least: 9.6.2
+ * WC tested up to:   10.9
+ * License:           GPL-2.0-or-later
+ * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  *
  * @package SmartVitrines
  */
 
+/* GPL-2.0-or-later. SmartVitrines is distributed without any warranty. */
+
 defined('ABSPATH') || exit;
 
-define('SMARTVITRINES_VERSION', '1.0.0');
+define('SMARTVITRINES_VERSION', '2.0.0');
 define('SMARTVITRINES_FILE', __FILE__);
 define('SMARTVITRINES_PATH', plugin_dir_path(__FILE__));
 define('SMARTVITRINES_URL', plugin_dir_url(__FILE__));
@@ -46,11 +51,7 @@ add_action('before_woocommerce_init', static function (): void {
  * Bootstrap do plugin quando WooCommerce está ativo.
  */
 add_action('plugins_loaded', static function (): void {
-    load_plugin_textdomain(
-        'smartvitrines',
-        false,
-        dirname(plugin_basename(SMARTVITRINES_FILE)) . '/languages'
-    );
+    // Translations for the "smartvitrines" text domain are auto-loaded on WordPress.org.
 
     if (!class_exists('WooCommerce')) {
         add_action('admin_notices', static function (): void {

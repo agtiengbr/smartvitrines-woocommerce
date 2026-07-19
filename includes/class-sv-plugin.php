@@ -9,6 +9,9 @@ final class SV_Plugin
     /** @var self|null */
     private static $instance = null;
 
+    /** @var string|null pageview_id gerado uma vez por render (SSR). */
+    private static $request_pageview_id = null;
+
     public static function instance(): self
     {
         if (self::$instance === null) {
@@ -66,5 +69,31 @@ final class SV_Plugin
     {
         $field = (string) get_option(SV_Settings::OPT_SKU_FIELD, 'sku');
         return in_array($field, ['sku', 'id', 'global_unique_id'], true) ? $field : 'sku';
+    }
+
+    /**
+     * pageview_id gerado uma vez por render (SSR): partilhado pelo SDK init e pelas
+     * recomendações server-side, garantindo que serve e interações da mesma página
+     * compartilhem o mesmo ID.
+     */
+    public static function get_request_pageview_id(): string
+    {
+        if (self::$request_pageview_id === null) {
+            self::$request_pageview_id = self::generate_uuid_v4();
+        }
+        return self::$request_pageview_id;
+    }
+
+    public static function generate_uuid_v4(): string
+    {
+        try {
+            $bytes = random_bytes(16);
+        } catch (\Exception $e) {
+            $bytes = pack('N4', wp_rand(), wp_rand(), wp_rand(), wp_rand());
+        }
+        $bytes[6] = chr((ord($bytes[6]) & 0x0f) | 0x40);
+        $bytes[8] = chr((ord($bytes[8]) & 0x3f) | 0x80);
+
+        return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($bytes), 4));
     }
 }
