@@ -4,7 +4,7 @@ defined('ABSPATH') || exit;
 /**
  * Envia add-to-cart server-side usando cookies do SDK.
  */
-final class SV_Add_To_Cart
+final class SmartVitrines_Add_To_Cart
 {
     /** @var self|null */
     private static $instance = null;
@@ -32,7 +32,7 @@ final class SV_Add_To_Cart
      */
     public function on_add_to_cart($cart_item_key, $product_id, $quantity, $variation_id, $variation, $cart_item_data): void
     {
-        $public_key = SV_Plugin::get_public_key();
+        $public_key = SmartVitrines_Plugin::get_public_key();
         if ($public_key === '') {
             return;
         }
@@ -40,7 +40,7 @@ final class SV_Add_To_Cart
         if ($session_id === '') {
             return;
         }
-        $sku = SV_Sku_Resolver::from_ids((int) $product_id, (int) $variation_id, SV_Plugin::get_sku_field());
+        $sku = SmartVitrines_Sku_Resolver::from_ids((int) $product_id, (int) $variation_id, SmartVitrines_Plugin::get_sku_field());
         if ($sku === '') {
             return;
         }
@@ -48,9 +48,9 @@ final class SV_Add_To_Cart
         // pageview_id da página atual (cookie escrito pelo SDK no init); sem ele, um novo por request.
         $pageview_id = isset($_COOKIE['sv_pageview_id']) ? sanitize_text_field(wp_unslash((string) $_COOKIE['sv_pageview_id'])) : '';
         if ($pageview_id === '') {
-            $pageview_id = SV_Plugin::generate_uuid_v4();
+            $pageview_id = SmartVitrines_Plugin::generate_uuid_v4();
         }
-        $client = new SV_Api_Client(SV_Plugin::get_api_base_url());
+        $client = new SmartVitrines_Api_Client(SmartVitrines_Plugin::get_api_base_url());
         $client->post_add_to_cart($public_key, $session_id, $pageview_id, $sku, $visitor);
     }
 }

@@ -4,7 +4,7 @@ defined('ABSPATH') || exit;
 /**
  * Resolve o identificador de produto/variação alinhado ao g:id do feed.
  */
-final class SV_Sku_Resolver
+final class SmartVitrines_Sku_Resolver
 {
     /**
      * @param \WC_Product $product
@@ -23,7 +23,10 @@ final class SV_Sku_Resolver
             case 'sku':
             default:
                 $sku = trim((string) $product->get_sku());
-                return $sku !== '' ? $sku : (string) $product->get_id();
+                // The configured SKU mapping is authoritative. Do not turn
+                // a missing SKU into a product ID, which can collide with a
+                // real SKU in the catalog.
+                return $sku;
         }
     }
 

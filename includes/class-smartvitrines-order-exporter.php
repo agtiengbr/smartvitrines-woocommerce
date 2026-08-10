@@ -4,7 +4,7 @@ defined('ABSPATH') || exit;
 /**
  * Exporta pedido WooCommerce no contrato JSON do worker SmartVitrines (HPOS-safe).
  */
-final class SV_Order_Exporter
+final class SmartVitrines_Order_Exporter
 {
     /** @var string */
     private $sku_field;
@@ -33,7 +33,7 @@ final class SV_Order_Exporter
             if (!$product) {
                 continue;
             }
-            $sku = SV_Sku_Resolver::from_product($product, $this->sku_field);
+            $sku = SmartVitrines_Sku_Resolver::from_product($product, $this->sku_field);
             if ($sku === '') {
                 continue;
             }

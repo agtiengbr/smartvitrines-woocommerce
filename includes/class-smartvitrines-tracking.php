@@ -4,7 +4,7 @@ defined('ABSPATH') || exit;
 /**
  * Injeta SDK local, fallback de view na PDP e conversão na thank-you.
  */
-final class SV_Tracking
+final class SmartVitrines_Tracking
 {
     /** @var self|null */
     private static $instance = null;
@@ -26,7 +26,7 @@ final class SV_Tracking
 
     public function enqueue_sdk(): void
     {
-        $public_key = SV_Plugin::get_public_key();
+        $public_key = SmartVitrines_Plugin::get_public_key();
         if ($public_key === '') {
             return;
         }
@@ -44,8 +44,8 @@ final class SV_Tracking
             'smartvitrines-sdk',
             'window.SmartVitrines&&window.SmartVitrines.init(' . wp_json_encode([
                 'publicKey' => $public_key,
-                'apiBaseUrl' => SV_Plugin::get_api_base_url(),
-                'pageviewId' => SV_Plugin::get_request_pageview_id(),
+                'apiBaseUrl' => SmartVitrines_Plugin::get_api_base_url(),
+                'pageviewId' => SmartVitrines_Plugin::get_request_pageview_id(),
                 'autoTrackPageView' => true,
             ]) . ');',
             'after'
@@ -60,14 +60,14 @@ final class SV_Tracking
 
     public function track_view_fallback(): void
     {
-        if (!is_product() || SV_Plugin::get_public_key() === '') {
+        if (!is_product() || SmartVitrines_Plugin::get_public_key() === '') {
             return;
         }
         global $product;
         if (!$product instanceof \WC_Product) {
             return;
         }
-        $sku = SV_Sku_Resolver::from_product($product, SV_Plugin::get_sku_field());
+        $sku = SmartVitrines_Sku_Resolver::from_product($product, SmartVitrines_Plugin::get_sku_field());
         if ($sku === '') {
             return;
         }
@@ -85,7 +85,7 @@ final class SV_Tracking
     public function track_conversion($order_id): void
     {
         $order_id = (int) $order_id;
-        if ($order_id <= 0 || SV_Plugin::get_public_key() === '') {
+        if ($order_id <= 0 || SmartVitrines_Plugin::get_public_key() === '') {
             return;
         }
         wp_add_inline_script(

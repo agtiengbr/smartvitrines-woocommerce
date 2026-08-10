@@ -4,7 +4,7 @@ defined('ABSPATH') || exit;
 /**
  * Vitrines server-side na PDP e no carrinho (+ shortcode / Cart Block).
  */
-final class SV_Recommendations
+final class SmartVitrines_Recommendations
 {
     /** @var self|null */
     private static $instance = null;
@@ -43,8 +43,8 @@ final class SV_Recommendations
         if (!$product instanceof \WC_Product) {
             return;
         }
-        $sku = SV_Sku_Resolver::from_product($product, SV_Plugin::get_sku_field());
-        $limit = (int) get_option(SV_Settings::OPT_PDP_LIMIT, 4);
+        $sku = SmartVitrines_Sku_Resolver::from_product($product, SmartVitrines_Plugin::get_sku_field());
+        $limit = (int) get_option(SmartVitrines_Settings::OPT_PDP_LIMIT, 4);
         $this->pdp_rendered = true;
         $this->output_shelf(
             __('You may also be interested in:', 'smartvitrines'),
@@ -138,7 +138,7 @@ final class SV_Recommendations
         if (!function_exists('WC') || !WC()->cart) {
             return;
         }
-        $sku_field = SV_Plugin::get_sku_field();
+        $sku_field = SmartVitrines_Plugin::get_sku_field();
         $skus = [];
         $exclude = [];
         foreach (WC()->cart->get_cart() as $row) {
@@ -146,7 +146,7 @@ final class SV_Recommendations
             if (!$product instanceof \WC_Product) {
                 continue;
             }
-            $sku = SV_Sku_Resolver::from_product($product, $sku_field);
+            $sku = SmartVitrines_Sku_Resolver::from_product($product, $sku_field);
             if ($sku === '') {
                 continue;
             }
@@ -156,7 +156,7 @@ final class SV_Recommendations
         if ($skus === []) {
             return;
         }
-        $limit = (int) get_option(SV_Settings::OPT_CART_LIMIT, 4);
+        $limit = (int) get_option(SmartVitrines_Settings::OPT_CART_LIMIT, 4);
         $this->output_shelf(
             __('Complete your purchase with:', 'smartvitrines'),
             implode(',', array_unique($skus)),
@@ -170,19 +170,19 @@ final class SV_Recommendations
      */
     private function output_shelf(string $title, string $sku_csv, int $limit, array $exclude_skus): void
     {
-        $public_key = SV_Plugin::get_public_key();
+        $public_key = SmartVitrines_Plugin::get_public_key();
         if ($public_key === '' || $sku_csv === '' || $limit < 1) {
             return;
         }
         $session_id = isset($_COOKIE['sv_session_id']) ? sanitize_text_field(wp_unslash((string) $_COOKIE['sv_session_id'])) : null;
-        $pageview_id = SV_Plugin::get_request_pageview_id();
-        $client = new SV_Api_Client(SV_Plugin::get_api_base_url());
+        $pageview_id = SmartVitrines_Plugin::get_request_pageview_id();
+        $client = new SmartVitrines_Api_Client(SmartVitrines_Plugin::get_api_base_url());
         $rec_skus = $client->get_recommendations($public_key, $sku_csv, $limit, $session_id, $pageview_id);
         if ($rec_skus === []) {
             return;
         }
         $exclude = array_fill_keys($exclude_skus, true);
-        $sku_field = SV_Plugin::get_sku_field();
+        $sku_field = SmartVitrines_Plugin::get_sku_field();
         $products = [];
         foreach ($rec_skus as $rec_sku) {
             if (isset($exclude[$rec_sku])) {

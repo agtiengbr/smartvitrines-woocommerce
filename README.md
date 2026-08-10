@@ -11,11 +11,14 @@ Plugin de integração AGTI Analytics / SmartVitrines.
 
 ## Instalação
 
-1. Copie esta pasta para `wp-content/plugins/smartvitrines` ou instale o ZIP da Release
-2. Ative em **Plugins**
-3. **WooCommerce → SmartVitrines**: Public Key, Secret Key, identificador, limites
-4. No tenant AGTI: `platform_type=woocommerce`, `platform_url` = URL da loja
-5. Instale o `aggoogleshopping` e configure `xml_feed_url` no Dashboard
+**Recomendado:** instale pelo [WordPress.org](https://wordpress.org/plugins/smartvitrines/) — **Plugins → Adicionar novo → “SmartVitrines”**.
+
+Alternativa: ZIP da [Release no GitHub](https://github.com/agtiengbr/smartvitrines-woocommerce/releases) ou cópia manual para `wp-content/plugins/smartvitrines`.
+
+1. Ative em **Plugins**
+2. **WooCommerce → SmartVitrines**: Public Key, Secret Key, identificador, limites
+3. No tenant AGTI: `platform_type=woocommerce`, `platform_url` = URL da loja
+4. Instale o `aggoogleshopping` e configure `xml_feed_url` no Dashboard
 
 ## Endpoint de pedido (worker)
 

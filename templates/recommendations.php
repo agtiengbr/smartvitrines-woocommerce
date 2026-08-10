@@ -19,13 +19,13 @@ if ($smartvitrines_columns < 1) {
 wc_set_loop_prop('name', 'smartvitrines');
 wc_set_loop_prop('columns', $smartvitrines_columns);
 
-$smartvitrines_sku_field = SV_Plugin::get_sku_field();
+$smartvitrines_sku_field = SmartVitrines_Plugin::get_sku_field();
 $smartvitrines_inject_sku = static function () use ($smartvitrines_sku_field): void {
     global $product;
     if (!$product instanceof \WC_Product) {
         return;
     }
-    $smartvitrines_sku = SV_Sku_Resolver::from_product($product, $smartvitrines_sku_field);
+    $smartvitrines_sku = SmartVitrines_Sku_Resolver::from_product($product, $smartvitrines_sku_field);
     if ($smartvitrines_sku === '') {
         return;
     }

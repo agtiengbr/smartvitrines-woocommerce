@@ -4,7 +4,7 @@ defined('ABSPATH') || exit;
 /**
  * Rota REST autenticada com Bearer secret_key para o worker da API.
  */
-final class SV_Rest_Order
+final class SmartVitrines_Rest_Order
 {
     /** @var self|null */
     private static $instance = null;
@@ -44,7 +44,7 @@ final class SV_Rest_Order
      */
     public function authorize($request): bool
     {
-        $secret = SV_Plugin::get_secret_key();
+        $secret = SmartVitrines_Plugin::get_secret_key();
         if ($secret === '') {
             return false;
         }
@@ -62,7 +62,7 @@ final class SV_Rest_Order
     public function handle($request)
     {
         $order_id = (int) $request['id'];
-        $exporter = new SV_Order_Exporter(SV_Plugin::get_sku_field());
+        $exporter = new SmartVitrines_Order_Exporter(SmartVitrines_Plugin::get_sku_field());
         $payload = $exporter->export($order_id);
         if ($payload === null) {
             return new \WP_Error('not_found', 'Order not found', ['status' => 404]);

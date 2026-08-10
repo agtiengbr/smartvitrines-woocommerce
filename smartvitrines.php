@@ -3,14 +3,13 @@
  * Plugin Name:       SmartVitrines
  * Plugin URI:        https://analytics.agti.eng.br
  * Description:       AGTI Analytics behavioral recommendations — SDK, conversion, shelves, and order endpoint.
- * Version:           2.0.0
+ * Version:           2.0.3
  * Requires at least: 6.7
  * Requires PHP:      8.2
  * Requires Plugins:  woocommerce
  * Author:            AGTI
  * Author URI:        https://agti.eng.br
  * Text Domain:       smartvitrines
- * Domain Path:       /languages
  * WC requires at least: 9.6.2
  * WC tested up to:   10.9
  * License:           GPL-2.0-or-later
@@ -23,20 +22,20 @@
 
 defined('ABSPATH') || exit;
 
-define('SMARTVITRINES_VERSION', '2.0.0');
+define('SMARTVITRINES_VERSION', '2.0.3');
 define('SMARTVITRINES_FILE', __FILE__);
 define('SMARTVITRINES_PATH', plugin_dir_path(__FILE__));
 define('SMARTVITRINES_URL', plugin_dir_url(__FILE__));
 
-require_once SMARTVITRINES_PATH . 'includes/class-sv-sku-resolver.php';
-require_once SMARTVITRINES_PATH . 'includes/class-sv-api-client.php';
-require_once SMARTVITRINES_PATH . 'includes/class-sv-order-exporter.php';
-require_once SMARTVITRINES_PATH . 'includes/class-sv-settings.php';
-require_once SMARTVITRINES_PATH . 'includes/class-sv-rest-order.php';
-require_once SMARTVITRINES_PATH . 'includes/class-sv-tracking.php';
-require_once SMARTVITRINES_PATH . 'includes/class-sv-add-to-cart.php';
-require_once SMARTVITRINES_PATH . 'includes/class-sv-recommendations.php';
-require_once SMARTVITRINES_PATH . 'includes/class-sv-plugin.php';
+require_once SMARTVITRINES_PATH . 'includes/class-smartvitrines-sku-resolver.php';
+require_once SMARTVITRINES_PATH . 'includes/class-smartvitrines-api-client.php';
+require_once SMARTVITRINES_PATH . 'includes/class-smartvitrines-order-exporter.php';
+require_once SMARTVITRINES_PATH . 'includes/class-smartvitrines-settings.php';
+require_once SMARTVITRINES_PATH . 'includes/class-smartvitrines-rest-order.php';
+require_once SMARTVITRINES_PATH . 'includes/class-smartvitrines-tracking.php';
+require_once SMARTVITRINES_PATH . 'includes/class-smartvitrines-add-to-cart.php';
+require_once SMARTVITRINES_PATH . 'includes/class-smartvitrines-recommendations.php';
+require_once SMARTVITRINES_PATH . 'includes/class-smartvitrines-plugin.php';
 
 /**
  * Declara compatibilidade com High-Performance Order Storage (HPOS).
@@ -59,5 +58,5 @@ add_action('plugins_loaded', static function (): void {
         });
         return;
     }
-    SV_Plugin::instance()->init();
+    SmartVitrines_Plugin::instance()->init();
 });

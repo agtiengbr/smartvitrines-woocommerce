@@ -4,7 +4,7 @@ defined('ABSPATH') || exit;
 /**
  * Página de configuração no wp-admin (Settings API).
  */
-final class SV_Settings
+final class SmartVitrines_Settings
 {
     public const OPT_PUBLIC_KEY = 'smartvitrines_public_key';
     public const OPT_SECRET_KEY = 'smartvitrines_secret_key';
@@ -120,7 +120,7 @@ final class SV_Settings
                         <td>
                             <select name="<?php echo esc_attr(self::OPT_SKU_FIELD); ?>" id="<?php echo esc_attr(self::OPT_SKU_FIELD); ?>">
                                 <?php
-                                $current = SV_Plugin::get_sku_field();
+                                $current = SmartVitrines_Plugin::get_sku_field();
                                 $options = [
                                     'sku' => __('SKU', 'smartvitrines'),
                                     'id' => __('Product ID', 'smartvitrines'),

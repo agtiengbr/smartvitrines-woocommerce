@@ -5,7 +5,7 @@ Requires at least: 6.7
 Tested up to: 7.0
 Requires PHP: 8.2
 Requires Plugins: woocommerce
-Stable tag: 2.0.0
+Stable tag: 2.0.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -107,6 +107,18 @@ Use the [SmartVitrines site](https://analytics.agti.eng.br/) or the WordPress.or
 
 == Changelog ==
 
+= 2.0.3 =
+* Honor the configured SKU mapping without falling back from an empty SKU to a product ID.
+* Resolve recommendation products by exact WooCommerce SKU.
+
+= 2.0.2 =
+* Remove unused Domain Path header (no bundled languages folder; translations via translate.wordpress.org).
+* Remove unused get_sdk_script_url() (SDK is enqueued from local assets).
+
+= 2.0.1 =
+* WordPress.org review: remove bundled .po/.mo/.pot (translations via translate.wordpress.org).
+* WordPress.org review: rename PHP classes from SV_* to SmartVitrines_* (prefix length requirement).
+
 = 2.0.0 =
 * Pageview-centric tracking: a `pageview_id` is generated per page load and carried on every event and recommendation request, matching SmartVitrines SDK v2.
 * Automatic `page_view` event on each page open; add-to-cart and server-side recommendations now correlate to the current pageview.
@@ -116,6 +128,15 @@ Use the [SmartVitrines site](https://analytics.agti.eng.br/) or the WordPress.or
 * Initial WordPress.org release.
 
 == Upgrade Notice ==
+
+= 2.0.3 =
+Recommendation lookup now honors the configured SKU mapping strictly.
+
+= 2.0.2 =
+Plugin Check: drop Domain Path header; remove unused SDK CDN helper.
+
+= 2.0.1 =
+WordPress.org compliance: class prefix and translation packaging fixes.
 
 = 2.0.0 =
 Requires SmartVitrines API v2 (pageview_id contract). Update the API before upgrading this plugin.

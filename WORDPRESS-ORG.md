@@ -1,8 +1,10 @@
 # WordPress.org — publication checklist
 
+**Status:** publicado em 2026-07-24 — SVN revision **3621370**, stable tag **2.0.2**; próxima publicação **2.0.3**, listagem https://wordpress.org/plugins/smartvitrines/
+
 Target: [Plugin Directory](https://wordpress.org/plugins/) (not WooCommerce.com Marketplace).
 
-Slug preference: **`smartvitrines`** (available as of prep — API returned “Plugin not found”). Fallback: `agti-smartvitrines`.
+Slug: **`smartvitrines`**
 
 ## Before you submit
 
@@ -13,7 +15,14 @@ Slug preference: **`smartvitrines`** (available as of prep — API returned “P
 5. Installable ZIP ready: `dist/smartvitrines-1.0.0.zip` (excludes `wporg-assets/`, `.git`, docs-only files).
 6. **Plugin Check** (required checkbox on the submission form) — already run; see below.
 
-## Plugin Check (done)
+## Plugin Check / WP.org review notes
+
+### 2026-07-21 resubmission fixes (review feedback)
+
+1. **Removed bundled `.po` / `.mo` / `.pot`** — translations for WordPress.org plugins are managed via [translate.wordpress.org](https://translate.wordpress.org/). Keep the plugin internationalized (`smartvitrines` text domain); do not ship locale files in the ZIP.
+2. **Renamed PHP classes** from short `SV_*` prefix to `SmartVitrines_*` (prefix must be > 4 characters). Files: `includes/class-smartvitrines-*.php`.
+
+### Plugin Check (done earlier)
 
 Official [Plugin Check](https://wordpress.org/plugins/plugin-check/) via WP-CLI on the Woo harness (`woocommerce-smartvitrines`, port 8098):
 
@@ -22,24 +31,10 @@ docker compose run --rm wpcli plugin check smartvitrines \
   --exclude-files=.gitignore,.gitattributes,GITHUB.md,WORDPRESS-ORG.md \
   --exclude-directories=dist,wporg-assets,.github \
   --slug=smartvitrines --format=table --mode=new
-
-# With runtime loader:
-docker compose run --rm wpcli plugin check smartvitrines \
-  --exclude-files=.gitignore,.gitattributes,GITHUB.md,WORDPRESS-ORG.md \
-  --exclude-directories=dist,wporg-assets,.github \
-  --slug=smartvitrines --format=table --mode=new \
-  --require=./wp-content/plugins/plugin-check/cli.php
 ```
 
-**Result:** `Success: Checks complete. No errors found.` (static + runtime; also verified on the extracted submission ZIP with `--slug=smartvitrines`).
+Re-run after prefix/i18n changes before uploading a new ZIP.
 
-Fixes applied for Plugin Check:
-
-- Removed discouraged `load_plugin_textdomain()` (WP.org auto-loads the text domain).
-- Prefixed template locals as `$smartvitrines_*`.
-- Submission ZIP omits `.git*`, `.github`, `dist/`, `wporg-assets/`, maintainer markdown.
-
-You can tick the submission checkbox. Reports saved under `/tmp/plugin-check-final.txt` and `/tmp/plugin-check-zip-extract.txt` on the build machine.
 
 ## Submit
 

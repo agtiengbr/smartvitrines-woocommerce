@@ -4,7 +4,7 @@ defined('ABSPATH') || exit;
 /**
  * Cliente HTTP para recomendações e eventos add-to-cart na API SmartVitrines.
  */
-final class SV_Api_Client
+final class SmartVitrines_Api_Client
 {
     /** @var string */
     private $api_base_url;
